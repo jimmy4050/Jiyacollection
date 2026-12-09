@@ -1,0 +1,6 @@
+{
+  "name": "Jiya Collection",
+  "description": "Jiya Collection — Women's Clothing & Ethnic Fashion Boutique in Surat, Gujarat. Be Elegant... Be You...",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
