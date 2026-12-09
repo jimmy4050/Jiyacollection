@@ -22,9 +22,13 @@ export function buildWhatsAppUrl(customMessage?: string): string {
   return `${BRAND_INFO.whatsappBase}?text=${encodeURIComponent(customMessage)}`;
 }
 
-export function buildProductWhatsAppUrl(productName: string): string {
+export function buildProductWhatsAppUrl(
+  productName: string,
+  selectedSize?: string
+): string {
+  const sizeSegment = selectedSize ? ` (Size: ${selectedSize})` : '';
   return buildWhatsAppUrl(
-    `Hello Jiya Collection, I am interested in ${productName}. Please share the details.`
+    `Hello Jiya Collection, I am interested in ${productName}${sizeSegment}. Please share the details.`
   );
 }
 
@@ -471,3 +475,125 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     motifKey: 'floral-western',
   },
 ];
+
+export type SizeGuideTabId = 'kurtis' | 'sarees' | 'dress-materials';
+export type MeasurementUnit = 'in' | 'cm';
+export type FitPreference = 'tailored' | 'relaxed';
+
+export interface KurtiSizeRow {
+  size: 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL';
+  bustIn: number;
+  waistIn: number;
+  hipIn: number;
+  shoulderIn: number;
+  lengthIn: number;
+}
+
+export const KURTI_SIZE_CHART: KurtiSizeRow[] = [
+  { size: 'S', bustIn: 36, waistIn: 30, hipIn: 38, shoulderIn: 14, lengthIn: 44 },
+  { size: 'M', bustIn: 38, waistIn: 32, hipIn: 40, shoulderIn: 14.5, lengthIn: 44 },
+  { size: 'L', bustIn: 40, waistIn: 34, hipIn: 42, shoulderIn: 15, lengthIn: 45 },
+  { size: 'XL', bustIn: 42, waistIn: 36, hipIn: 44, shoulderIn: 15.5, lengthIn: 45 },
+  { size: 'XXL', bustIn: 44, waistIn: 38, hipIn: 46, shoulderIn: 16, lengthIn: 46 },
+  { size: '3XL', bustIn: 46, waistIn: 40, hipIn: 48, shoulderIn: 16.5, lengthIn: 46 },
+];
+
+export interface DrapeSpecItem {
+  id: string;
+  label: string;
+  metersText?: string;
+  minIn: number;
+  maxIn?: number;
+  note: string;
+}
+
+export const SAREE_MEASUREMENTS: DrapeSpecItem[] = [
+  {
+    id: 'saree-length',
+    label: 'Saree Length',
+    metersText: '5.5 meters',
+    minIn: 216.5,
+    note: 'Standard full-length drape allowing comfortable pleats and graceful pallu fall.',
+  },
+  {
+    id: 'saree-width',
+    label: 'Saree Width (Height)',
+    minIn: 44,
+    maxIn: 45,
+    note: 'Ideal vertical drop from waist to ankle; suits heights from 5\'0" to 5\'9" with heels.',
+  },
+  {
+    id: 'blouse-piece',
+    label: 'Unstitched Blouse Piece',
+    metersText: '0.80 meters',
+    minIn: 31.5,
+    note: 'Included unstitched blouse fabric suitable for custom tailoring up to 46" bust.',
+  },
+];
+
+export const DRESS_MATERIAL_MEASUREMENTS: DrapeSpecItem[] = [
+  {
+    id: 'top-fabric',
+    label: 'Unstitched Top (Kurta) Cut',
+    metersText: '2.25 – 2.50 meters',
+    minIn: 88.5,
+    maxIn: 98.5,
+    note: 'Generous top cut supporting straight, A-line, or calf-length tailoring up to 3XL+.',
+  },
+  {
+    id: 'bottom-fabric',
+    label: 'Bottom (Salwar / Pant) Cut',
+    metersText: '2.00 – 2.50 meters',
+    minIn: 78.5,
+    maxIn: 98.5,
+    note: 'Suitable for straight trousers, churidar, or comfortable everyday salwar styling.',
+  },
+  {
+    id: 'dupatta-cut',
+    label: 'Dupatta Dimensions',
+    metersText: '2.25 meters',
+    minIn: 88.5,
+    note: 'Full-length airy drape finished with coordinated borders or artisanal prints.',
+  },
+  {
+    id: 'fabric-panna',
+    label: 'Fabric Width (Panna)',
+    minIn: 42,
+    maxIn: 44,
+    note: 'Standard boutique width ensuring balanced flare and clean sleeve tailoring.',
+  },
+];
+
+export function getSizeGuideTabForCategory(
+  categoryId: CategoryFilterId
+): SizeGuideTabId {
+  if (categoryId === 'sarees') return 'sarees';
+  if (categoryId === 'dress-materials') return 'dress-materials';
+  return 'kurtis';
+}
+
+export function formatInchMeasurement(
+  inches: number,
+  unit: MeasurementUnit
+): string {
+  if (unit === 'in') {
+    return `${Number.isInteger(inches) ? inches : inches.toFixed(1)}"`;
+  }
+  const cm = Math.round(inches * 2.54);
+  return `${cm} cm`;
+}
+
+export function formatRangeMeasurement(
+  minIn: number,
+  maxIn: number | undefined,
+  unit: MeasurementUnit
+): string {
+  if (!maxIn) {
+    return formatInchMeasurement(minIn, unit);
+  }
+  if (unit === 'in') {
+    return `${minIn}–${maxIn}"`;
+  }
+  return `${Math.round(minIn * 2.54)}–${Math.round(maxIn * 2.54)} cm`;
+}
+
