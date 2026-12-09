@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Eye, MessageCircle, Phone, X } from 'lucide-react';
 import {
   BRAND_INFO,
@@ -21,6 +21,17 @@ export function CollectionShowcase({
 }: CollectionShowcaseProps) {
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
 
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedProduct(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProduct]);
+
   const filteredProducts = useMemo(() => {
     if (activeCategory === 'all') {
       return PRODUCTS;
@@ -29,7 +40,7 @@ export function CollectionShowcase({
   }, [activeCategory]);
 
   return (
-    <section id="collections" className="py-18 lg:py-24 bg-[#FFFDF8]">
+    <section id="collections" className="py-12 sm:py-16 lg:py-24 bg-[#FFFDF8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs uppercase tracking-[0.18em] text-[#722C4B] font-semibold mb-2">
@@ -49,11 +60,11 @@ export function CollectionShowcase({
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Tabs: horizontal swipe on mobile, wrapped row on tablet/desktop */}
         <div
           role="tablist"
           aria-label="Filter collections by category"
-          className="mt-8 flex items-center gap-2 overflow-x-auto pb-2"
+          className="mt-6 sm:mt-8 -mx-4 px-4 sm:mx-0 sm:px-0 flex items-center md:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0"
         >
           {FILTER_TABS.map((tab) => {
             const isActive = activeCategory === tab.id;
@@ -64,7 +75,7 @@ export function CollectionShowcase({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectCategory(tab.id)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541B3B] ${
+                className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541B3B] ${
                   isActive
                     ? 'bg-[#541B3B] text-[#FFFDF8] shadow-xs'
                     : 'bg-[#F4EDE5] text-[#292329] hover:bg-[#eadfd3]'
@@ -76,8 +87,8 @@ export function CollectionShowcase({
           })}
         </div>
 
-        {/* Product Showcase Grid */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {/* Product Showcase Grid: 1-col mobile, 2-col tablet, 3-col desktop */}
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
           {filteredProducts.map((product) => (
             <article
               key={product.id}
@@ -103,9 +114,9 @@ export function CollectionShowcase({
                 </button>
               </div>
 
-              <div className="p-6 flex flex-col flex-1 justify-between">
+              <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-[#722C4B] font-medium">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#722C4B] font-medium">
                     <span>{product.categoryLabel}</span>
                     <span aria-hidden="true">·</span>
                     <span className="text-[#5E525A]">{product.occasion}</span>
@@ -120,12 +131,12 @@ export function CollectionShowcase({
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#541B3B]/10 flex items-center justify-between gap-3">
+                <div className="mt-5 sm:mt-6 pt-4 border-t border-[#541B3B]/10 flex items-center justify-between gap-3">
                   <a
                     href={buildProductWhatsAppUrl(product.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#541B3B] text-[#FFFDF8] hover:bg-[#722C4B] text-xs font-semibold tracking-[0.06em] uppercase transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541B3B]"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 rounded-lg bg-[#541B3B] text-[#FFFDF8] hover:bg-[#722C4B] text-xs font-semibold tracking-[0.06em] uppercase transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541B3B]"
                   >
                     <MessageCircle className="w-4 h-4 text-[#C9A45C] shrink-0" aria-hidden="true" />
                     <span>Enquire on WhatsApp</span>
@@ -140,26 +151,26 @@ export function CollectionShowcase({
       {/* Product Lookbook Modal */}
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#292329]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#292329]/70 backdrop-blur-xs overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-product-title"
           onClick={() => setSelectedProduct(null)}
         >
           <div
-            className="relative w-full max-w-3xl rounded-2xl overflow-hidden bg-[#FFFDF8] border border-[#541B3B]/15 shadow-xl grid grid-cols-1 md:grid-cols-2"
+            className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto md:overflow-hidden rounded-2xl bg-[#FFFDF8] border border-[#541B3B]/15 shadow-xl grid grid-cols-1 md:grid-cols-2 my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedProduct(null)}
               aria-label="Close product details"
-              className="absolute top-3 right-3 z-10 w-10 h-10 rounded-lg bg-[#FFFDF8]/90 text-[#292329] hover:bg-[#F4EDE5] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#541B3B]"
+              className="sticky md:absolute top-3 right-3 ml-auto mr-3 mt-3 md:m-0 z-10 w-10 h-10 rounded-lg bg-[#FFFDF8]/95 text-[#292329] hover:bg-[#F4EDE5] shadow-xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#541B3B]"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <div className="aspect-[3/4] bg-[#F4EDE5]">
+            <div className="aspect-[4/3] sm:aspect-[3/4] md:aspect-auto md:h-full bg-[#F4EDE5] -mt-13 md:mt-0">
               <BoutiqueImage
                 src={selectedProduct.imageSrc}
                 alt={selectedProduct.imageAlt || selectedProduct.name}
@@ -170,23 +181,23 @@ export function CollectionShowcase({
               />
             </div>
 
-            <div className="p-6 sm:p-8 flex flex-col justify-between">
+            <div className="p-5 sm:p-7 lg:p-8 flex flex-col justify-between md:overflow-y-auto">
               <div>
                 <p className="text-xs uppercase tracking-[0.14em] text-[#722C4B] font-semibold">
                   {selectedProduct.categoryLabel}
                 </p>
                 <h3
                   id="modal-product-title"
-                  className="mt-2 font-serif text-3xl font-semibold text-[#541B3B]"
+                  className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#541B3B]"
                 >
                   {selectedProduct.name}
                 </h3>
 
-                <p className="mt-4 text-sm sm:text-base text-[#292329] leading-relaxed">
+                <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[#292329] leading-relaxed">
                   {selectedProduct.description}
                 </p>
 
-                <dl className="mt-6 space-y-3 pt-4 border-t border-[#541B3B]/12 text-sm">
+                <dl className="mt-5 sm:mt-6 space-y-3 pt-4 border-t border-[#541B3B]/12 text-sm">
                   <div>
                     <dt className="text-xs uppercase tracking-wider text-[#5E525A]">
                       Fabric &amp; Craft Note
@@ -206,7 +217,7 @@ export function CollectionShowcase({
                 </dl>
               </div>
 
-              <div className="mt-8 space-y-3">
+              <div className="mt-6 sm:mt-8 space-y-3">
                 <a
                   href={buildProductWhatsAppUrl(selectedProduct.name)}
                   target="_blank"
@@ -219,7 +230,7 @@ export function CollectionShowcase({
 
                 <a
                   href={BRAND_INFO.phoneHref}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-[#541B3B]/25 text-[#541B3B] hover:bg-[#F4EDE5] text-xs font-semibold uppercase tracking-[0.06em] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg border border-[#541B3B]/25 text-[#541B3B] hover:bg-[#F4EDE5] text-xs font-semibold uppercase tracking-[0.06em] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Call {BRAND_INFO.phoneDisplay}</span>

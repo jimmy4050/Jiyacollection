@@ -4,9 +4,9 @@ import { BRAND_INFO, buildWhatsAppUrl } from '../data/collections';
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-18 lg:py-24 bg-[#FFFDF8]">
+    <section id="contact" className="py-12 sm:py-16 lg:py-24 bg-[#FFFDF8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mb-8 sm:mb-12">
           <p className="text-xs uppercase tracking-[0.18em] text-[#722C4B] font-semibold mb-2">
             Connect With Us
           </p>
@@ -16,12 +16,12 @@ export function ContactSection() {
           >
             Contact {BRAND_INFO.displayName}
           </h2>
-          <p className="mt-3 text-base text-[#5E525A]">
+          <p className="mt-3 text-sm sm:text-base text-[#5E525A]">
             Reach out directly via phone, WhatsApp, or email for fabric enquiries and orders.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {/* Location */}
           <div className="rounded-2xl p-6 bg-[#F4EDE5]/65 border border-[#541B3B]/10 flex items-start gap-4">
             <div className="w-11 h-11 rounded-xl bg-[#541B3B] text-[#C9A45C] flex items-center justify-center shrink-0">

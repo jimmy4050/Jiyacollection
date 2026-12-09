@@ -4,9 +4,9 @@ import { BoutiqueImage } from './BoutiqueVisuals';
 
 export function FashionGallery() {
   return (
-    <section id="gallery" className="py-18 lg:py-24 bg-[#F4EDE5]">
+    <section id="gallery" className="py-12 sm:py-16 lg:py-24 bg-[#F4EDE5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-[#722C4B] font-semibold mb-2">
               Lookbook &amp; Styling
@@ -23,13 +23,11 @@ export function FashionGallery() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {GALLERY_ITEMS.map((item, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {GALLERY_ITEMS.map((item) => (
             <figure
               key={item.id}
-              className={`group relative rounded-2xl overflow-hidden bg-[#FFFDF8] border border-[#541B3B]/10 shadow-xs ${
-                idx === 1 ? 'sm:aspect-[4/3] lg:aspect-[3/4]' : 'aspect-[3/4]'
-              }`}
+              className="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#FFFDF8] border border-[#541B3B]/10 shadow-xs"
             >
               <BoutiqueImage
                 src={item.imageSrc}

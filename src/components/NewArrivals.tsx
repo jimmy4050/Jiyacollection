@@ -21,9 +21,9 @@ export function NewArrivals({ onSelectCategory }: NewArrivalsProps) {
   };
 
   return (
-    <section id="new-arrivals" className="py-18 lg:py-24 bg-[#F4EDE5]">
+    <section id="new-arrivals" className="py-12 sm:py-16 lg:py-24 bg-[#F4EDE5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-[#722C4B] font-semibold mb-2">
               Season&apos;s Edit
@@ -39,14 +39,14 @@ export function NewArrivals({ onSelectCategory }: NewArrivalsProps) {
           <a
             href="#collections"
             onClick={() => onSelectCategory('all')}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#541B3B] text-[#FFFDF8] hover:bg-[#722C4B] text-xs font-semibold uppercase tracking-[0.07em] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#541B3B] text-[#FFFDF8] hover:bg-[#722C4B] text-xs font-semibold uppercase tracking-[0.07em] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
           >
             <span>Explore Latest Collection</span>
             <ArrowRight className="w-4 h-4 text-[#C9A45C] shrink-0" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
           {NEW_ARRIVALS.map((item) => (
             <div
               key={item.id}
@@ -66,7 +66,7 @@ export function NewArrivals({ onSelectCategory }: NewArrivalsProps) {
                 aria-hidden="true"
               />
 
-              <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col gap-3">
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col gap-3">
                 <div>
                   <h3 className="font-serif text-2xl font-semibold text-[#FFFDF8] leading-snug">
                     {item.title}

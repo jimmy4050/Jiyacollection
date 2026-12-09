@@ -17,9 +17,9 @@ export function CategorySection({ onSelectCategory }: CategorySectionProps) {
   };
 
   return (
-    <section id="categories" className="py-18 lg:py-24 bg-[#F4EDE5]">
+    <section id="categories" className="py-12 sm:py-16 lg:py-24 bg-[#F4EDE5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-[#722C4B] font-semibold mb-2">
               Curated Wardrobe
@@ -36,18 +36,28 @@ export function CategorySection({ onSelectCategory }: CategorySectionProps) {
           </p>
         </div>
 
-        {/* 12-column balanced layout: 3 cards top row, 4 cards bottom row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7">
+        {/* Balanced grid: 1-col mobile, 2-col tablet (with 7th card horizontal feature), 12-col desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-7">
           {CATEGORIES.map((category, index) => {
-            const colSpanClass =
-              index < 3 ? 'lg:col-span-4' : 'lg:col-span-3';
+            const isSeventh = index === 6;
+            const colSpanClass = isSeventh
+              ? 'sm:col-span-2 lg:col-span-3'
+              : index < 3
+                ? 'lg:col-span-4'
+                : 'lg:col-span-3';
 
             return (
               <article
                 key={category.id}
-                className={`group rounded-2xl overflow-hidden bg-[#FFFDF8] border border-[#541B3B]/10 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col ${colSpanClass}`}
+                className={`group rounded-2xl overflow-hidden bg-[#FFFDF8] border border-[#541B3B]/10 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col ${
+                  isSeventh ? 'sm:flex-row lg:flex-col' : ''
+                } ${colSpanClass}`}
               >
-                <div className="relative aspect-[3/4] overflow-hidden bg-[#EFE4D6]">
+                <div
+                  className={`relative aspect-[3/4] overflow-hidden bg-[#EFE4D6] ${
+                    isSeventh ? 'sm:w-1/2 lg:w-full sm:aspect-[4/3] lg:aspect-[3/4] shrink-0' : ''
+                  }`}
+                >
                   <BoutiqueImage
                     src={category.imageSrc}
                     alt={category.imageAlt || category.title}
@@ -75,7 +85,7 @@ export function CategorySection({ onSelectCategory }: CategorySectionProps) {
                     <button
                       type="button"
                       onClick={() => handleExplore(category.id)}
-                      className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#541B3B] hover:text-[#722C4B] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541B3B]"
+                      className="inline-flex items-center gap-2 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#541B3B] hover:text-[#722C4B] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#541B3B]"
                     >
                       <span>Explore Collection</span>
                       <ArrowRight

@@ -5,12 +5,12 @@ import { BoutiqueImage } from './BoutiqueVisuals';
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-18 lg:py-24 bg-[#FFFDF8]">
+    <section id="about" className="py-12 sm:py-16 lg:py-24 bg-[#FFFDF8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-stretch">
           {/* Editorial Portrait */}
           <div className="lg:col-span-5 relative">
-            <div className="relative h-full min-h-[420px] rounded-2xl overflow-hidden bg-[#F4EDE5] border border-[#541B3B]/12">
+            <div className="relative aspect-[3/4] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[440px] rounded-2xl overflow-hidden bg-[#F4EDE5] border border-[#541B3B]/12">
               <BoutiqueImage
                 src={ABOUT_IMAGE.src}
                 alt={ABOUT_IMAGE.alt}

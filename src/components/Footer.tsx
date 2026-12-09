@@ -30,8 +30,8 @@ export function Footer({ onSelectCategory }: FooterProps) {
 
   return (
     <footer className="bg-[#541B3B] text-[#FFFDF8] border-t border-[#C9A45C]/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-22 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {/* Brand Column */}
           <div>
             <div className="flex items-center gap-3.5">

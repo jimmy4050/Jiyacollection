@@ -30,9 +30,9 @@ const PILLARS = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-18 lg:py-24 bg-[#541B3B] text-[#FFFDF8]">
+    <section className="py-12 sm:py-16 lg:py-24 bg-[#541B3B] text-[#FFFDF8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mb-8 sm:mb-12">
           <p className="text-xs uppercase tracking-[0.18em] text-[#C9A45C] font-semibold mb-2">
             The Jiya Promise
           </p>
@@ -44,7 +44,7 @@ export function WhyChooseUs() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
           {PILLARS.map(({ number, title, description, Icon }) => (
             <div
               key={number}

@@ -17,7 +17,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilterId>('all');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#292329]">
+    <div className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#292329] overflow-x-clip">
       <Header />
       <main className="flex-1">
         <Hero />
